@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title><%= title %> | <%= brand %></title>
+  <link rel="icon" type="image/svg+xml" href="/img/logo.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Outfit:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/css/pay.css" />
+
+  <!-- ===== Meta Ads / Tracking — HEADER code (admin dashboard la set pannadhu) ===== -->
+  <%- ty.header_code %>
+  <!-- ===== /HEADER code ===== -->
+</head>
+<body class="pay-body">
+  <div class="pay-card center">
+    <div class="result-icon result-icon--ok">&#10004;</div>
+    <h1><%= ty.title %></h1>
+    <p class="pay-sub"><%= ty.message %></p>
+
+    <% if (ty.wa_url) { %>
+      <a href="<%= ty.wa_url %>" target="_blank" rel="noopener"
+         class="pay-btn" style="display:block;background:#25D366;border-color:#25D366;margin-top:8px;">
+        &#128172; <%= ty.wa_label %>
+      </a>
+    <% } %>
+
+    <a href="/" class="pay-btn pay-btn--link">Back to Home</a>
+    <p class="secure-note">&#128274; Secured by <span>PayHere</span> &middot; PCI DSS Compliant</p>
+  </div>
+
+  <!-- ===== Meta Ads / Tracking — FOOTER code (admin dashboard la set pannadhu) ===== -->
+  <%- ty.footer_code %>
+  <!-- ===== /FOOTER code ===== -->
+</body>
+</html>

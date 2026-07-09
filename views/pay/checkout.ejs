@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title><%= title %> | <%= brand %></title>
+  <link rel="icon" type="image/svg+xml" href="/img/logo.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Outfit:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/css/pay.css" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/intl-tel-input@23/build/css/intlTelInput.css" />
+</head>
+<body class="pay-body">
+  <div class="pay-card">
+    <a class="pay-back" href="<%= plan ? '/pay' : '/' %>">&larr; <%= plan ? 'Other options' : 'Back to site' %></a>
+
+    <div class="pay-header">
+      <img src="/img/logo.svg" alt="<%= brand %>" class="pay-logo" />
+      <h1><%= brand %></h1>
+      <% if (plan) { %>
+        <div class="plan-icon"><%= plan.icon %></div>
+        <div class="plan-name"><%= plan.label %></div>
+        <div class="price-badge"><%= plan.currency %> <%= parseFloat(plan.amount).toLocaleString() %></div>
+        <p class="pay-sub">One-time payment · Secured by PayHere</p>
+      <% } else { %>
+        <p class="pay-sub">Enter the amount and pay securely</p>
+      <% } %>
+    </div>
+
+    <div class="pay-divider"></div>
+    <div class="error-msg" id="error-msg"></div>
+
+    <% if (!plan) { %>
+    <div class="form-group">
+      <label>Amount (LKR) *</label>
+      <div class="amount-wrap">
+        <span class="amount-prefix">LKR</span>
+        <input type="number" id="amount" placeholder="0.00" min="1" step="0.01" oninput="syncAmountChips()" />
+      </div>
+      <div class="quick-amounts">
+        <% [50,100,250,500,1000].forEach(function(v){ %>
+          <button type="button" class="chip" onclick="setAmount(<%= v %>)"><%= v.toLocaleString() %></button>
+        <% }); %>
+      </div>
+    </div>
+    <% } %>
+
+    <div class="form-row">
+      <div class="form-group"><label>First Name *</label><input type="text" id="first_name" placeholder="Rajan" maxlength="50" /></div>
+      <div class="form-group"><label>Last Name *</label><input type="text" id="last_name" placeholder="Kumar" maxlength="50" /></div>
+    </div>
+    <div class="form-group"><label>Email Address *</label><input type="email" id="email" placeholder="rajan@example.com" maxlength="100" /></div>
+    <div class="form-group iti-group">
+      <label>Phone Number *</label>
+      <input type="tel" id="phone" placeholder="Enter phone number" autocomplete="tel" />
+    </div>
+
+    <button class="pay-btn" id="pay-btn" onclick="initiatePayment()">Pay Securely</button>
+    <p class="secure-note">&#128274; Secured by <span>PayHere</span> &middot; PCI DSS Compliant</p>
+
+    <!-- Hidden PayHere redirect form -->
+    <form id="payhere-form" method="POST" action="" style="display:none;">
+      <input type="hidden" name="merchant_id" id="f_merchant_id" />
+      <input type="hidden" name="return_url"  id="f_return_url" />
+      <input type="hidden" name="cancel_url"  id="f_cancel_url" />
+      <input type="hidden" name="notify_url"  id="f_notify_url" />
+      <input type="hidden" name="order_id"    id="f_order_id" />
+      <input type="hidden" name="items"       id="f_items" />
+      <input type="hidden" name="currency"    id="f_currency" />
+      <input type="hidden" name="amount"      id="f_amount" />
+      <input type="hidden" name="hash"        id="f_hash" />
+      <input type="hidden" name="first_name"  id="f_first_name" />
+      <input type="hidden" name="last_name"   id="f_last_name" />
+      <input type="hidden" name="email"       id="f_email" />
+      <input type="hidden" name="phone"       id="f_phone" />
+      <input type="hidden" name="address"     value="N/A" />
+      <input type="hidden" name="city"        value="Colombo" />
+      <input type="hidden" name="country"     value="Sri Lanka" />
+    </form>
+  </div>
+
+  <script>
+    // Mode config injected from server
+    window.CHECKOUT = {
+      fixed: <%= plan ? 'true' : 'false' %>,
+      slug: "<%= plan ? plan.slug : '' %>",
+      amount: "<%= plan ? plan.amount : '' %>",
+      label: "<%= plan ? plan.label : 'Custom Payment' %>"
+    };
+  </script>
+  <script src="https://cdn.jsdelivr.net/npm/intl-tel-input@23/build/js/intlTelInput.min.js"></script>
+  <script src="/js/checkout.js"></script>
+</body>
+</html>

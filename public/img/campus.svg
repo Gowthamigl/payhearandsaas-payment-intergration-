@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 360" width="480" height="360">
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#1d3a66"/><stop offset="1" stop-color="#0c1c3c"/>
+    </linearGradient>
+    <linearGradient id="gd" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#e0bd63"/><stop offset="1" stop-color="#c8a24b"/>
+    </linearGradient>
+  </defs>
+  <rect width="480" height="360" fill="url(#sky)"/>
+  <circle cx="400" cy="70" r="40" fill="#c8a24b" opacity="0.25"/>
+  <!-- main building -->
+  <rect x="120" y="150" width="240" height="170" fill="#27375c"/>
+  <polygon points="120,150 240,90 360,150" fill="url(#gd)"/>
+  <!-- columns -->
+  <rect x="150" y="190" width="14" height="130" fill="#34466e"/>
+  <rect x="190" y="190" width="14" height="130" fill="#34466e"/>
+  <rect x="230" y="190" width="14" height="130" fill="#34466e"/>
+  <rect x="270" y="190" width="14" height="130" fill="#34466e"/>
+  <rect x="310" y="190" width="14" height="130" fill="#34466e"/>
+  <rect x="140" y="184" width="200" height="10" fill="#3e5078"/>
+  <!-- door -->
+  <rect x="215" y="250" width="50" height="70" rx="25" fill="url(#gd)"/>
+  <!-- side wings -->
+  <rect x="60" y="210" width="60" height="110" fill="#22304f"/>
+  <rect x="360" y="210" width="60" height="110" fill="#22304f"/>
+  <!-- windows -->
+  <g fill="#e0bd63" opacity="0.85">
+    <rect x="72" y="226" width="16" height="20"/><rect x="96" y="226" width="16" height="20"/>
+    <rect x="72" y="260" width="16" height="20"/><rect x="96" y="260" width="16" height="20"/>
+    <rect x="372" y="226" width="16" height="20"/><rect x="396" y="226" width="16" height="20"/>
+    <rect x="372" y="260" width="16" height="20"/><rect x="396" y="260" width="16" height="20"/>
+  </g>
+  <!-- ground -->
+  <rect x="0" y="318" width="480" height="42" fill="#3e5078"/>
+  <!-- flag -->
+  <rect x="238" y="60" width="3" height="34" fill="#e0bd63"/>
+  <path d="M241 62 l26 8 l-26 8z" fill="#c8a24b"/>
+</svg>

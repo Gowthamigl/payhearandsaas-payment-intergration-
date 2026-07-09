@@ -1,0 +1,17 @@
+<section class="pagehead">
+  <div class="container"><p class="kicker">Courses &amp; Diplomas</p><h1>Our Programs</h1></div>
+</section>
+<section class="section">
+  <div class="container">
+    <div class="programs__grid">
+      <% site.programs.forEach(function(prog, i){ %>
+        <article class="prog-card" style="--d: <%= i * 0.04 %>s">
+          <div class="prog-card__icon"><%= prog.icon %></div>
+          <h3><%= prog.title %></h3>
+          <p><%= prog.desc %></p>
+          <a href="/contact" class="prog-card__link">Enquire &rarr;</a>
+        </article>
+      <% }); %>
+    </div>
+  </div>
+</section>

@@ -1,0 +1,36 @@
+<section class="pagehead">
+  <div class="container"><p class="kicker">Get In Touch</p><h1>Contact &amp; Register</h1></div>
+</section>
+<section class="section">
+  <div class="container contact__grid">
+    <div class="contact__info">
+      <h3>Reach Us</h3>
+      <ul class="contact__list">
+        <% site.phones.forEach(function(p){ %>
+          <li>&#9742; <a href="tel:<%= p.replace(/\s/g,'') %>"><%= p %></a></li>
+        <% }); %>
+        <li>&#9993; <a href="mailto:<%= site.email %>"><%= site.email %></a></li>
+        <li>&#9906; <%= site.address %></li>
+      </ul>
+      <a href="<%= site.whatsapp %>" class="btn btn--gold" target="_blank" rel="noopener">Chat on WhatsApp</a>
+    </div>
+    <div class="contact__form-wrap">
+      <% if (sent) { %><div class="alert">Thank you! Your enquiry has been received. We'll contact you shortly.</div><% } %>
+      <form class="form" method="POST" action="/contact">
+        <label>Full Name <input type="text" name="name" required /></label>
+        <div class="form__row">
+          <label>Email <input type="email" name="email" required /></label>
+          <label>Phone <input type="tel" name="phone" required /></label>
+        </div>
+        <label>Program of Interest
+          <select name="program">
+            <option value="">— Select —</option>
+            <% site.programs.forEach(function(prog){ %><option value="<%= prog.title %>"><%= prog.title %></option><% }); %>
+          </select>
+        </label>
+        <label>Message <textarea name="message" rows="4"></textarea></label>
+        <button type="submit" class="btn btn--gold">Submit Enquiry</button>
+      </form>
+    </div>
+  </div>
+</section>

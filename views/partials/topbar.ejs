@@ -1,0 +1,11 @@
+<div class="topbar">
+  <div class="container topbar__inner">
+    <div class="topbar__contacts">
+      <% site.phones.slice(0,2).forEach(function(p){ %>
+        <a href="tel:<%= p.replace(/\s/g,'') %>">&#9742; <%= p %></a>
+      <% }); %>
+      <span class="topbar__addr">&#9906; <%= site.address %></span>
+    </div>
+    <a class="topbar__mail" href="mailto:<%= site.email %>">&#9993; <%= site.email %></a>
+  </div>
+</div>

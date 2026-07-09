@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Admin — Payments | <%= brand %></title>
+  <link rel="icon" type="image/svg+xml" href="/img/logo.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/css/admin.css" />
+</head>
+<body>
+
+<!-- LOGIN -->
+<div id="login-screen">
+  <div class="login-card">
+    <img src="/img/logo.svg" alt="<%= brand %>" class="login-logo" />
+    <h1>Admin Login</h1>
+    <p><%= brand %> — Payment Dashboard</p>
+    <input type="password" id="admin-password" placeholder="Enter admin password" onkeydown="if(event.key==='Enter') adminLogin()" />
+    <button class="login-btn" onclick="adminLogin()">Login</button>
+    <p class="login-error" id="login-error"></p>
+  </div>
+</div>
+
+<!-- DASHBOARD -->
+<div id="dashboard">
+  <div class="topbar">
+    <h1>💳 Payment Dashboard</h1>
+    <div class="topbar-right">
+      <span class="mode-badge" id="mode-badge"></span>
+      <a href="/" class="logout-btn" style="text-decoration:none">View Site</a>
+      <button class="logout-btn" onclick="adminLogout()">Logout</button>
+    </div>
+  </div>
+
+  <div class="container">
+    <div class="tabs">
+      <button class="tab-btn active" id="tabbtn-payments" onclick="switchTab('payments')">💳 Payments</button>
+      <button class="tab-btn" id="tabbtn-plans" onclick="switchTab('plans')">📦 Plans &amp; Thank-You Pages</button>
+    </div>
+
+    <section id="tab-payments">
+    <div class="stats-grid">
+      <div class="stat-card"><div class="stat-label">Total Payments</div><div class="stat-value gray" id="s-total">—</div></div>
+      <div class="stat-card"><div class="stat-label">Paid</div><div class="stat-value green" id="s-paid">—</div></div>
+      <div class="stat-card"><div class="stat-label">Pending</div><div class="stat-value yellow" id="s-pending">—</div></div>
+      <div class="stat-card"><div class="stat-label">Failed/Cancelled</div><div class="stat-value red" id="s-failed">—</div></div>
+      <div class="stat-card"><div class="stat-label">Total Revenue</div><div class="stat-value green" id="s-revenue">—</div></div>
+    </div>
+
+    <div class="toolbar">
+      <input type="text" id="search-input" placeholder="Search by email, name, order ID…" oninput="debounceSearch()" />
+      <button class="filter-btn active" onclick="setFilter('ALL', this)">All</button>
+      <button class="filter-btn" onclick="setFilter('PAID', this)">Paid</button>
+      <button class="filter-btn" onclick="setFilter('PENDING', this)">Pending</button>
+      <button class="filter-btn" onclick="setFilter('FAILED', this)">Failed</button>
+      <button class="filter-btn" onclick="setFilter('INITIATED', this)">Initiated</button>
+      <button class="export-btn" onclick="exportCSV()">⬇ Export CSV</button>
+    </div>
+
+    <div class="table-wrap">
+      <div class="loader" id="table-loader"><div class="spinner"></div></div>
+      <table id="payments-table" style="display:none;">
+        <thead>
+          <tr>
+            <th>Order ID</th><th>Customer</th><th class="hide-mobile">Email</th>
+            <th>Amount</th><th>Status</th><th class="hide-mobile">Method</th><th class="hide-mobile">Date</th>
+          </tr>
+        </thead>
+        <tbody id="table-body"></tbody>
+      </table>
+      <div class="empty-state" id="empty-state" style="display:none;">No payments found</div>
+      <div class="pagination" id="pagination" style="display:none;">
+        <button class="pg-btn" id="pg-prev" onclick="changePage(-1)">← Prev</button>
+        <span class="pg-info" id="pg-info"></span>
+        <button class="pg-btn" id="pg-next" onclick="changePage(1)">Next →</button>
+      </div>
+    </div>
+    </section>
+
+    <!-- ===== PLANS TAB ===== -->
+    <section id="tab-plans" style="display:none;">
+      <div class="toolbar">
+        <p style="margin:0;color:var(--text-muted,#667);flex:1">Fixed plans-ஐ inga create/edit pannunga. Ovvoru plan-kum thani thank-you page + WhatsApp link + Meta header/footer code.</p>
+        <button class="export-btn" onclick="openPlanForm()">＋ Add Plan</button>
+      </div>
+      <div class="table-wrap">
+        <div class="loader" id="plans-loader"><div class="spinner"></div></div>
+        <table id="plans-table" style="display:none;">
+          <thead>
+            <tr>
+              <th>Plan</th><th>Amount</th><th class="hide-mobile">Checkout Link</th>
+              <th class="hide-mobile">WhatsApp</th><th class="hide-mobile">Meta Code</th><th>Actions</th>
+            </tr>
+          </thead>
+          <tbody id="plans-body"></tbody>
+        </table>
+        <div class="empty-state" id="plans-empty" style="display:none;">No plans yet. Click “Add Plan”.</div>
+      </div>
+    </section>
+  </div>
+</div>
+
+<!-- PLAN EDITOR MODAL -->
+<div class="modal-overlay" id="plan-overlay" onclick="closePlanForm(event)">
+  <div class="modal" onclick="event.stopPropagation()">
+    <div class="modal-header">
+      <h2 id="plan-form-title">Add Plan</h2>
+      <button class="modal-close" onclick="closePlanForm()">✕</button>
+    </div>
+    <div id="plan-form-error" style="display:none;color:#c0392b;margin-bottom:10px;font-size:14px;"></div>
+    <div class="plan-form">
+      <input type="hidden" id="pf-original-slug" />
+
+      <label>Slug * <small>(URL: /pay/&lt;slug&gt; — only a-z 0-9 -)</small></label>
+      <input type="text" id="pf-slug" placeholder="leads-factory-pro" />
+
+      <div class="pf-row">
+        <div><label>Label *</label><input type="text" id="pf-label" placeholder="Pro Plan" /></div>
+        <div><label>Icon</label><input type="text" id="pf-icon" placeholder="👑" maxlength="4" /></div>
+      </div>
+
+      <div class="pf-row">
+        <div><label>Amount *</label><input type="number" id="pf-amount" placeholder="250.00" min="1" step="0.01" /></div>
+        <div><label>Currency</label>
+          <select id="pf-currency">
+            <option>LKR</option><option>USD</option><option>GBP</option><option>EUR</option><option>AUD</option>
+          </select>
+        </div>
+      </div>
+
+      <hr style="border:none;border-top:1px solid #e5e7eb;margin:16px 0;" />
+      <h3 style="margin:0 0 10px;font-size:15px;">🎉 Thank-You Page</h3>
+
+      <label>Thank-You Title <small>(empty = default)</small></label>
+      <input type="text" id="pf-ty-title" placeholder="Welcome to Leads Factory Pro!" />
+
+      <label>Thank-You Message</label>
+      <textarea id="pf-ty-message" rows="2" placeholder="Payment success! Keezha WhatsApp group la join pannunga."></textarea>
+
+      <div class="pf-row">
+        <div><label>WhatsApp Group URL</label><input type="text" id="pf-wa-url" placeholder="https://chat.whatsapp.com/XXXX" /></div>
+        <div><label>WhatsApp Button Label</label><input type="text" id="pf-wa-label" placeholder="Join WhatsApp Group" /></div>
+      </div>
+
+      <hr style="border:none;border-top:1px solid #e5e7eb;margin:16px 0;" />
+      <h3 style="margin:0 0 6px;font-size:15px;">📊 Meta Ads / Tracking Code</h3>
+      <p style="margin:0 0 10px;font-size:12px;color:var(--text-muted,#667);">Meta team kuduthadha apdiye paste pannunga. Header → &lt;head&gt; la pogum, Footer → &lt;/body&gt; munnadi.</p>
+
+      <label>Header Code <small>(Pixel base code, &lt;head&gt;)</small></label>
+      <textarea id="pf-header-code" rows="4" placeholder="<!-- Meta Pixel Code --> ..." style="font-family:monospace;font-size:12px;"></textarea>
+
+      <label>Footer Code <small>(conversion event, before &lt;/body&gt;)</small></label>
+      <textarea id="pf-footer-code" rows="4" placeholder="<script>fbq('track','Purchase');<\/script>" style="font-family:monospace;font-size:12px;"></textarea>
+
+      <div style="display:flex;gap:10px;margin-top:18px;">
+        <button class="login-btn" style="flex:1" onclick="savePlan()">💾 Save Plan</button>
+        <button class="logout-btn" onclick="closePlanForm()">Cancel</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- DETAIL MODAL -->
+<div class="modal-overlay" id="modal-overlay" onclick="closeModal(event)">
+  <div class="modal">
+    <div class="modal-header"><h2>Payment Details</h2><button class="modal-close" onclick="closeModal()">✕</button></div>
+    <div id="modal-body"></div>
+  </div>
+</div>
+
+<script src="/js/admin.js"></script>
+</body>
+</html>

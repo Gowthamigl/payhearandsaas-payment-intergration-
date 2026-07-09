@@ -1,0 +1,16 @@
+<header class="header" id="siteHeader">
+  <div class="container header__inner">
+    <a href="/" class="brand">
+      <img src="/img/logo.svg" alt="WIMT" class="brand__logo" />
+      <span class="brand__text"><strong>WIMT</strong><small>Campus</small></span>
+    </a>
+    <nav class="nav" id="nav">
+      <a href="/" class="<%= path === '/' ? 'is-active' : '' %>">Home</a>
+      <a href="/about" class="<%= path === '/about' ? 'is-active' : '' %>">About</a>
+      <a href="/programs" class="<%= path === '/programs' ? 'is-active' : '' %>">Programs</a>
+      <a href="/contact" class="<%= path === '/contact' ? 'is-active' : '' %>">Contact</a>
+      <a href="/pay" class="btn btn--gold nav__cta">Make a Payment</a>
+    </nav>
+    <button class="nav-toggle" id="navToggle" aria-label="Menu"><span></span><span></span><span></span></button>
+  </div>
+</header>

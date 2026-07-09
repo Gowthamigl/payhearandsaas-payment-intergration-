@@ -1,0 +1,75 @@
+<!-- HERO -->
+<section class="hero">
+  <div class="hero__bg"></div>
+  <div class="container hero__inner">
+    <div class="hero__content">
+      <p class="hero__eyebrow">Welcome to</p>
+      <h1 class="hero__title">WIMT Campus<br><span>Sri Lanka</span></h1>
+      <p class="hero__rotator"><span id="rotator"><%= site.highlights[0] %></span></p>
+      <p class="hero__desc">Professional, career-focused education designed for the demands of the modern job market.</p>
+      <div class="hero__actions">
+        <a href="/contact" class="btn btn--gold">Register Now</a>
+        <a href="/programs" class="btn btn--ghost">View Programs</a>
+      </div>
+    </div>
+    <div class="hero__art">
+      <img src="/img/hero-graduate.svg" alt="Graduate" />
+    </div>
+  </div>
+  <div class="hero__chips container">
+    <% site.highlights.forEach(function(h){ %><span class="chip"><%= h %></span><% }); %>
+  </div>
+</section>
+
+<!-- WELCOME -->
+<section class="section welcome">
+  <div class="container welcome__grid">
+    <div class="welcome__media">
+      <img src="/img/campus.svg" alt="WIMT Campus" />
+      <div class="welcome__badge"><span>12+</span><small>Programs</small></div>
+    </div>
+    <div class="welcome__text">
+      <p class="kicker">About the Campus</p>
+      <h2 class="section__title">Excellence in Professional Education</h2>
+      <% site.intro.forEach(function(p){ %><p><%= p %></p><% }); %>
+      <a href="/about" class="btn btn--dark">More About Us</a>
+    </div>
+  </div>
+</section>
+
+<!-- PROGRAMS -->
+<section class="section section--alt programs">
+  <div class="container">
+    <p class="kicker center">What We Offer</p>
+    <h2 class="section__title center">Our Programs</h2>
+    <div class="programs__grid">
+      <% site.programs.forEach(function(prog, i){ %>
+        <article class="prog-card" style="--d: <%= i * 0.04 %>s">
+          <div class="prog-card__icon"><%= prog.icon %></div>
+          <h3><%= prog.title %></h3>
+          <p><%= prog.desc %></p>
+          <a href="/contact" class="prog-card__link">Enquire &rarr;</a>
+        </article>
+      <% }); %>
+    </div>
+  </div>
+</section>
+
+<!-- PARTNERS -->
+<section class="section partners">
+  <div class="container">
+    <p class="kicker center">Recognised &amp; Affiliated With</p>
+    <div class="partners__row">
+      <% site.partners.forEach(function(p){ %><span class="partner"><%= p %></span><% }); %>
+    </div>
+  </div>
+</section>
+
+<!-- PAYMENT CTA -->
+<section class="cta">
+  <div class="container cta__inner">
+    <h2>Pay your fees online — quick &amp; secure</h2>
+    <p>Make course payments securely through PayHere. Cards, online banking &amp; more supported.</p>
+    <a href="/pay" class="btn btn--gold">Make a Payment</a>
+  </div>
+</section>
